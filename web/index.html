@@ -1,0 +1,27 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Store Management</title>
+<link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'><path d='M3 12h26l-4 16H7z' fill='%23e5322d'/><path d='M9 12 15 3M23 12 17 3' stroke='%23e5322d' stroke-width='3'/></svg>">
+<link rel="stylesheet" href="/style.css">
+</head>
+<body>
+<div class="shop" id="shop" hidden>
+  <nav aria-label="Shop"><b>Store</b><div id="tabs"></div><span id="who"></span><button id="out">Close the till</button></nav>
+  <main id="till">
+    <div class="floor">
+      <div class="signs"><div id="aisles" role="group" aria-label="Aisle"></div><form id="scan"><input id="code" placeholder="Code or name" aria-label="Product code or name" autocomplete="off"><button>Add</button></form></div>
+      <div class="shelves" id="shelves"></div>
+      <div class="counter"><div class="belt" id="belt" aria-label="On the belt"></div><div class="scanner" id="scanner" aria-hidden="true"><i></i></div></div>
+    </div>
+    <form class="printer" id="printer"><div class="slot" aria-hidden="true"></div><div class="paper" id="paper"></div><div class="keys"><input id="customer" placeholder="Customer's name" aria-label="Customer's name" maxlength="80" autocomplete="off"><input id="phone" placeholder="Phone (optional)" aria-label="Customer's phone" inputmode="tel" autocomplete="off"><div><button type="button" id="clear">Clear</button><button class="red" id="pay">Print the bill</button></div><button type="button" class="find" id="find">Find an old bill</button></div></form>
+  </main>
+  <main id="stock" hidden></main><main id="bills" hidden></main><main id="staff" hidden></main>
+</div>
+<div class="shutter" id="shutter"><div class="sign"><h1>Store</h1></div><form id="login"><h2 id="l-title"></h2><div id="l-fields"></div><button class="red" id="l-go"></button><p id="l-says" role="alert"></p></form><div class="handle" aria-hidden="true"></div></div>
+<dialog id="box"></dialog>
+<div id="toast" role="status"></div>
+<div id="print"></div>
+<script type="module" src="/app.js"></script>
+</body>
+</html>

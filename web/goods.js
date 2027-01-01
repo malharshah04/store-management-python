@@ -1,0 +1,25 @@
+// Draws every product: the shape comes from its name, the colours from its code.
+const SETS = [["#e5322d", "#fff3d6", "#ffc928"], ["#1f5fd0", "#fff", "#ffd23f"], ["#ffb81c", "#7a1f1f", "#fff"], ["#7b2d8b", "#ffe9f3", "#ffb81c"], ["#0f8a7a", "#fff", "#ff7a45"], ["#ff7a45", "#fff7e6", "#7a1f1f"], ["#f26aa5", "#fff", "#7b2d8b"], ["#31363b", "#ffd23f", "#e5322d"]];
+const SHAPES = {
+  carton: (a, b, c) => `<path d="M22 34 32 14h36l10 20v84H22z" fill="${a}"/><path d="M32 14h36v-8H32z" fill="${b}"/><path d="M22 34h56L68 14H32z" fill="${b}" opacity=".55"/><circle cx="50" cy="70" r="19" fill="${b}"/><path d="M36 74q14-14 28 0" stroke="${c}" stroke-width="7" fill="none"/>`,
+  tub: (a, b, c) => `<path d="M20 62h60l-7 56H27z" fill="${a}"/><rect x="15" y="50" width="70" height="14" rx="4" fill="${b}"/><path d="M24 84h52l-2 18H26z" fill="${b}"/><circle cx="50" cy="93" r="6" fill="${c}"/>`,
+  slab: (a, b, c) => `<rect x="10" y="72" width="80" height="46" rx="5" fill="${a}"/><path d="M10 82h80v14H10z" fill="${b}"/><path d="m58 104 22-7v13H58z" fill="${c}"/>`,
+  loaf: (a, b, c) => `<path d="M12 70q0-22 20-22h38q20 0 20 22v48H12z" fill="#c9823c"/><path d="M12 78h78v28H12z" fill="${a}"/><circle cx="51" cy="92" r="12" fill="${b}"/><path d="M88 52q14-10 10 4t-8 8" fill="${c}"/>`,
+  bottle: (a, b, c) => `<path d="M42 22h16v20q16 10 16 26v50H26V68q0-16 16-26z" fill="${a}"/><rect x="40" y="8" width="20" height="16" rx="3" fill="${c}"/><path d="M26 74h48v28H26z" fill="${b}"/><path d="M34 84h32M34 92h20" stroke="${a}" stroke-width="4"/>`,
+  jar: (a, b, c) => `<rect x="20" y="48" width="60" height="70" rx="11" fill="${a}"/><rect x="24" y="34" width="52" height="16" rx="3" fill="${c}"/><rect x="20" y="68" width="60" height="30" fill="${b}"/><path d="M34 83h32" stroke="${a}" stroke-width="7"/>`,
+  can: (a, b, c) => `<path d="M22 44h56v68q-28 12-56 0z" fill="${a}"/><ellipse cx="50" cy="44" rx="28" ry="7" fill="#cfd6d9"/><path d="M22 62q28 10 56 0v32q-28 10-56 0z" fill="${b}"/><circle cx="50" cy="83" r="11" fill="${c}"/>`,
+  box: (a, b, c) => `<rect x="17" y="12" width="66" height="106" rx="2" fill="${a}"/><path d="M17 12h66v26L17 50z" fill="${b}"/><path d="M27 84q23 32 46 0z" fill="${b}"/><circle cx="38" cy="80" r="6" fill="${c}"/><circle cx="51" cy="77" r="6" fill="${c}"/><circle cx="63" cy="80" r="6" fill="${c}"/>`,
+  bar: (a, b, c) => `<path d="m8 86 6-4h72l6 4-4 5 4 5-4 5 4 5-4 5 4 5-6 2H14l-6-3 4-5-4-5 4-5-4-5 4-5z" fill="${a}"/><path d="M24 90h52v18H24z" fill="${b}"/><path d="M32 99h36" stroke="${c}" stroke-width="6"/>`,
+  bag: (a, b, c) => `<path d="m20 26 5-7 5 7 5-7 5 7 5-7 5 7 5-7 5 7 5-7 5 7 5-7 5 7q8 48 2 92H18q-6-44 2-92z" fill="${a}"/><ellipse cx="50" cy="76" rx="25" ry="22" fill="${b}"/><path d="M36 76h28M40 86h20" stroke="${c}" stroke-width="6"/>`,
+  meat: (a, b) => `<rect x="8" y="76" width="84" height="42" rx="7" fill="#f4f4ee"/><path d="M18 88q8-14 32-9t32 9-10 21-44 0-10-21z" fill="#e8695f"/><path d="M28 92q16-8 30 0M44 102q14-5 26-1" stroke="#ffd0c6" stroke-width="4" fill="none"/><rect x="62" y="80" width="24" height="17" fill="${a}"/><path d="M66 88h16" stroke="${b}" stroke-width="3"/>`,
+  banana: () => `<path d="M20 56q4 52 62 50 6-3 2-9-38-2-52-46z" fill="#ffd23f"/><path d="M30 50q14 44 54 44 4-4 0-9-32-4-44-40z" fill="#ffc21a"/><path d="m22 58 4-17h11l5 8-10 6z" fill="#7a5a1c"/>`,
+  broccoli: () => `<path d="M42 84h17l5 34H37z" fill="#9bd05a"/><circle cx="30" cy="74" r="17" fill="#1f7a3a"/><circle cx="70" cy="74" r="17" fill="#1f7a3a"/><circle cx="50" cy="58" r="22" fill="#2c9549"/><circle cx="50" cy="80" r="15" fill="#2c9549"/>`,
+  beet: () => `<path d="M50 70q-9-24-20-34 18 2 21 24 1-26 14-36 2 20-9 46z" fill="#2c9549"/><path d="M24 88q0-22 26-22t26 22q0 18-20 24l-6 10-6-10q-20-6-20-24z" fill="#8e1f4f"/><path d="M33 86q2-9 10-11" stroke="#d6648f" stroke-width="4" fill="none"/>`,
+  pepper: () => `<path d="M46 58V44h11v14z" fill="#1f7a3a"/><path d="M50 62q12-9 25 0t5 32-16 24-14-3-14 3-16-24 5-32 25 0z" fill="#49ad3c"/><path d="M50 64v44" stroke="#2c8a30" stroke-width="4"/><path d="M31 76q0-8 6-9" stroke="#a7e08e" stroke-width="5" fill="none"/>`,
+};
+const WORDS = [["banana", /banana/], ["broccoli", /broccoli/], ["beet", /beet/], ["pepper", /bell pepper|capsicum/], ["can", /soup|canned|beans|tin\b/], ["bar", /\bbar\b|chocolate/], ["tub", /yogurt|yoghurt|ice cream|curd/], ["carton", /milk|juice/], ["bottle", /oil|vinegar|water|sauce/], ["jar", /butter|horseradish|jam|pickle|flakes/], ["loaf", /bread|muffin|bun/], ["slab", /cheese(?! tort| and)|paneer/], ["bag", /peas|tortellini|pasta|rice|atta|chips/], ["meat", /chicken|turkey|ham|bologna|meat|fish/], ["box", /./]];
+const KIND = [["meat", /meat/i], ["carton", /beverage/i], ["bag", /vegetable|grain|snack/i], ["box", /./]];
+export function draw(p) {
+  const n = p.name.toLowerCase().replace("ice cream", "ice cream tub"), shape = (/ice cream/.test(n) ? "tub" : WORDS.slice(0, -1).find(([, r]) => r.test(n))?.[0]) || KIND.find(([, r]) => r.test(p.kind || "none"))[0];
+  return `<svg viewBox="0 0 100 120" aria-hidden="true">${SHAPES[shape](...SETS[(p.code * 5 + (p.code >> 2)) % SETS.length])}</svg>`;
+}

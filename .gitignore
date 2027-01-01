@@ -1,11 +1,11 @@
+# Your own shop: staff, customers and bills stay on your computer
+database/shop.db*
+
 # Python
 __pycache__/
 *.pyc
 .venv/
 venv/
-
-# SQLite temporary files
-*.db-journal
 
 .DS_Store
 Thumbs.db

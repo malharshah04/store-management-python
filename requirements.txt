@@ -1,1 +1,1 @@
-# Only the Python standard library is needed (tkinter and sqlite3). Nothing to install with pip.
+# Nothing to install. Only Python's own library is used.
