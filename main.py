@@ -1,5 +1,6 @@
 __author__ = "macaw"
-import os
+import subprocess
+import sys
 from tkinter import *
 from tkinter import messagebox
 
@@ -16,13 +17,13 @@ main.protocol("WM_DELETE_WINDOW", Exit)
 
 def emp():
     main.withdraw()
-    os.system("python employee.py")
+    subprocess.run([sys.executable, "employee.py"])
     main.deiconify()
 
 
 def adm():
     main.withdraw()
-    os.system("python admin.py")
+    subprocess.run([sys.executable, "admin.py"])
     main.deiconify()
 
 label1 = Label(main)

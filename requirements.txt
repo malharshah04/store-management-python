@@ -1,0 +1,1 @@
+# Only the Python standard library is needed (tkinter and sqlite3). Nothing to install with pip.
