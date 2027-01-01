@@ -128,7 +128,8 @@ tests/         Tests
 
 ## Credits
 
-- The first version was a tkinter program. Its code names `macaw` as the author.
+**Designed and built by [Malhar Shah](https://github.com/malharshah04).**
+
 - Fonts: Lilita One, Figtree and Inconsolata, under the SIL Open Font License.
 
 ---
