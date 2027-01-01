@@ -30,6 +30,11 @@ flowchart TD
 
 Only Python's own: `http.server` for the page, `sqlite3` for the database and `hashlib` for passwords.
 
+## Before you run it
+
+- **No database to import.** The program makes `database/shop.db` the first time it starts.
+- **The first login creates the manager.** Type your name and choose a password. The manager then adds the cashiers.
+
 ## Start the project
 
 You need Python 3.9 or newer.
