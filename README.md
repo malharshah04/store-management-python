@@ -31,8 +31,8 @@ Only Python's built-in libraries: `tkinter` for the windows and `sqlite3` for th
 You need Python 3.8 or newer. The windows are designed for a 1366 x 768 screen.
 
 ```bash
-git clone https://github.com/malharshah04/semester-4-miniproject-py.git
-cd semester-4-miniproject-py
+git clone https://github.com/malharshah04/store-management-python.git
+cd store-management-python
 python main.py
 ```
 
